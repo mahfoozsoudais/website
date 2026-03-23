@@ -5,132 +5,176 @@ import Link from '@docusaurus/Link';
 import useDocusaurusContext from '@docusaurus/useDocusaurusContext';
 import useBaseUrl from '@docusaurus/useBaseUrl';
 import styles from './styles.module.css';
-import Tabs from '@theme/Tabs';
-import TabItem from '@theme/TabItem';
-import SignupForm from '@site/src/components/signup-form'
-import CodeBlock from '@theme/CodeBlock';
 
-const features = [
+const services = [
   {
-    title: <>From idea to app in minutes</>,
-    imageUrl: 'img/pages/home/feature-bolt.svg',
-    description: (
-      <>
-        An internal tool or a dashboard for your team, weekend project, data entry form, kiosk app or high-fidelity prototype
-        - Flet is an ideal framework to quickly hack a great-looking interactive apps to serve a group of users.
-      </>
-    ),
+    title: 'قصّ وتصفيف',
+    desc: 'قصات عصرية وتصفيف مناسب لكل المناسبات مع أحدث الصيغ.',
+    icon: '✂️',
   },
   {
-    title: <>Simple architecture</>,
-    imageUrl: 'img/pages/home/feature-house.svg',
-    description: (
-      <>
-        No more complex architecture with JavaScript frontend, REST API backend, database, cache, etc.
-        With Flet you just write a monolith stateful app in Python only and get multi-user, realtime Single-Page Application (SPA).
-      </>
-    ),
+    title: 'صبغة وهايلايت',
+    desc: 'ألوان غنية، ميش، وعناية بالشعر أثناء الصبغة.',
+    icon: '💇‍♀️',
   },
   {
-    title: <>Batteries included</>,
-    imageUrl: 'img/pages/home/feature-battery.svg',
-    description: (
-      <>
-        To start developing with Flet, you just need your favorite IDE or text editor.
-        No SDKs, no thousands of dependencies, no complex tooling - Flet has built-in web server with assets hosting and desktop clients.
-      </>
-    ),
+    title: 'عناية بالبشرة',
+    desc: 'تنظيف، ترطيب، وعلاجات تجميلية بلمسة مغربية أصيلة.',
+    icon: '✨',
   },
   {
-    title: <>Powered by Flutter</>,
-    imageUrl: 'img/pages/home/feature-flutter.svg',
-    description: (
-      <>
-        Flet UI is built with <a href="https://flutter.dev">Flutter</a>, so your app looks professional and can be delivered to any platform.
-        Flet simplifies Flutter model by combining smaller "widgets" into ready-to-use "controls" with imperative programming model.
-      </>
-    ),
+    title: 'مكياج ومناسبات',
+    desc: 'مكياج عرائس وسهرات بأسلوب أنيق وثابت.',
+    icon: '💄',
   },
   {
-    title: <>Speaks your language</>,
-    imageUrl: 'img/pages/home/feature-language.svg',
-    description: (
-      <>
-        Flet is language-agnostic, so anyone on your team could develop Flet apps in their favorite language. <a href="/docs/guides/python/getting-started">Python</a> is already supported, Go, C# and others are <a href="/roadmap">coming next</a>.
-      </>
-    ),
+    title: 'عناية بالأظافر',
+    desc: 'مانيكير، باديكير، وأظافر جل بجودة عالية.',
+    icon: '💅',
   },
   {
-    title: <>Deliver to any device</>,
-    imageUrl: 'img/pages/home/feature-mobile.svg',
-    description: (
-      <>
-        Deploy Flet app as a web app and view it in a browser. Package it as a standalone desktop app for Windows, macOS and Linux.
-        Install it on mobile as <a href="https://web.dev/what-are-pwas/">PWA</a> or view via Flet app for iOS and Android.
-      </>
-    ),
+    title: 'حمام مغربي',
+    desc: 'تقشير بالصابون البلدي وزيوت تقليدية لبشرة ناعمة.',
+    icon: '🌿',
   },
 ];
 
-function Feature({ imageUrl, title, description }) {
-  const imgUrl = useBaseUrl(imageUrl);
+function ServiceCard({ title, desc, icon }) {
   return (
-    <div className={clsx('col col--4', styles.feature)}>
-      {imgUrl && (
-        <div className="text--center">
-          <img className={styles.featureImage} src={imgUrl} alt={title} />
-        </div>
-      )}
-      <h3>{title}</h3>
-      <p>{description}</p>
+    <div className={clsx('col col--4', styles.serviceCard)}>
+      <div className={styles.serviceIcon} aria-hidden="true">
+        {icon}
+      </div>
+      <h3 className={styles.serviceTitle}>{title}</h3>
+      <p className={styles.serviceDesc}>{desc}</p>
     </div>
   );
 }
 
 function Home() {
-  const context = useDocusaurusContext();
-  const { siteConfig = {} } = context;
+  const { siteConfig = {} } = useDocusaurusContext();
+  const logoUrl = useBaseUrl('img/salon-mark.svg');
+
   return (
-    <Layout
-      title={`${siteConfig.customFields.heroTitle}`}
-      description={`${siteConfig.tagline}`}>
-      <main>
-        <div className="container margin-bottom--lg">
-          <div className={clsx('flet-hero', styles.heroBanner)}>
-            <div className="row">
-              <div className="col  col--6">
-                {/* <h2>It's amazing how little code you need to get amazing results!</h2> */}
-                <img src="img/pages/home/flet-home.png" style={{ width: '100%' }}></img>
+    <Layout title="الرئيسية" description={siteConfig.tagline}>
+      <main className={styles.main}>
+        <section className={styles.hero} aria-labelledby="hero-title">
+          <div className={styles.heroPattern} aria-hidden="true" />
+          <div className="container">
+            <div className="row row--align-center">
+              <div className="col col--5 col--offset-1">
+                <img
+                  className={styles.heroLogo}
+                  src={logoUrl}
+                  alt=""
+                  width={140}
+                  height={140}
+                />
+                <h1 id="hero-title" className={styles.heroTitle}>
+                  {siteConfig.customFields?.heroTitle}
+                </h1>
+                <p className={styles.heroSubtitle}>
+                  {siteConfig.customFields?.heroSubTitle}
+                </p>
+                <div className={styles.heroActions}>
+                  <a className={styles.btnPrimary} href="#contact">
+                    احجزي موعداً
+                  </a>
+                  <a className={styles.btnGhost} href="#services">
+                    اكتشفي خدماتنا
+                  </a>
+                </div>
               </div>
-              <div className="col col--6">
-                <h1 className="hero__title">{siteConfig.customFields.heroTitle}</h1>
-                <p className="hero__subtitle">{siteConfig.customFields.heroSubTitle}</p>
-                <div className={styles.buttons}>
-                  <Link
-                    className={styles.indexCtasGetStartedButton}
-                    to={useBaseUrl('docs/')}>
-                    Get Started
-                  </Link>
+              <div className="col col--5">
+                <div className={styles.heroCard}>
+                  <p className={styles.heroCardQuote}>
+                    « جمالك يستحق أجواءً دافئة، يداً ماهرة، وإطلالة تليق بك. »
+                  </p>
+                  <p className={styles.heroCardMeta}>صالون نسائي — أصالة مغربية</p>
                 </div>
               </div>
             </div>
           </div>
-        </div>
-        <div className="container text--center">
-          <h2>Main features</h2>
-          {features && features.length > 0 && (
-            <section className={styles.features}>
-              <div className="container">
-                <div className="row">
-                  {features.map((props, idx) => (
-                    <Feature key={idx} {...props} />
-                  ))}
-                </div>
+        </section>
+
+        <section id="services" className={styles.section} aria-labelledby="services-heading">
+          <div className="container">
+            <h2 id="services-heading" className={styles.sectionTitle}>
+              خدماتنا
+            </h2>
+            <p className={styles.sectionLead}>
+              نقدّم لكِ تجربة متكاملة للعناية والجمال في بيئة مريحة ومخصّصة للنساء.
+            </p>
+            <div className="row">
+              {services.map((s, i) => (
+                <ServiceCard key={i} {...s} />
+              ))}
+            </div>
+          </div>
+        </section>
+
+        <section id="about" className={clsx(styles.section, styles.sectionAlt)} aria-labelledby="about-heading">
+          <div className="container">
+            <div className="row">
+              <div className="col col--8 col--offset-2">
+                <h2 id="about-heading" className={styles.sectionTitle}>
+                  من نحن
+                </h2>
+                <p className={styles.aboutText}>
+                  صالون نسائي مغربي يجمع بين التقاليد الأصيلة والتقنيات الحديثة. فريقنا
+                  مدرب على أحدث صيحات التصفيف والعناية، ونحرص على استخدام منتجات
+                  عالية الجودة تناسب مختلف أنواع الشعر والبشرة.
+                </p>
+                <ul className={styles.aboutList}>
+                  <li>مواد معتمدة وتركيبات آمنة</li>
+                  <li>خصوصية تامة للنساء</li>
+                  <li>مواعيد مرنة وسهولة الحجز</li>
+                </ul>
               </div>
-            </section>
-          )}
-        </div>
-        <SignupForm />
+            </div>
+          </div>
+        </section>
+
+        <section id="contact" className={styles.section} aria-labelledby="contact-heading">
+          <div className="container">
+            <h2 id="contact-heading" className={styles.sectionTitle}>
+              تواصلي معنا
+            </h2>
+            <p className={styles.sectionLead}>
+              نسعد بحجز موعدك أو الإجابة عن استفساراتك.
+            </p>
+            <div className={styles.contactGrid}>
+              <div className={styles.contactCard}>
+                <h3 className={styles.contactLabel}>الهاتف</h3>
+                <a className={styles.contactLink} href="tel:+212600000000">
+                  +212 600 000 000
+                </a>
+                <p className={styles.contactHint}>يُرجى تعديل الرقم في إعدادات الموقع</p>
+              </div>
+              <div className={styles.contactCard}>
+                <h3 className={styles.contactLabel}>واتساب</h3>
+                <a
+                  className={styles.contactLink}
+                  href="https://wa.me/212600000000"
+                  target="_blank"
+                  rel="noopener noreferrer">
+                  مراسلة عبر واتساب
+                </a>
+              </div>
+              <div className={styles.contactCard}>
+                <h3 className={styles.contactLabel}>العنوان</h3>
+                <p className={styles.contactAddress}>
+                  حيّك، مدينتك، المغرب
+                </p>
+              </div>
+            </div>
+            <div className={styles.mapNote}>
+              <Link className={styles.inlineLink} to="/privacy-policy">
+                سياسة الخصوصية
+              </Link>
+            </div>
+          </div>
+        </section>
       </main>
     </Layout>
   );
