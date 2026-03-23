@@ -1,73 +1,58 @@
 /* stylelint-disable docusaurus/copyright-header */
 /**
- * Any CSS included here will be global. The classic template
- * bundles Infima by default. Infima is a CSS framework designed to
- * work well for content-centric websites.
+ * Moroccan women's salon — global theme (RTL, Tajawal, palette).
  */
 
-/* You can override the default Infima variables here. */
-:root {
-  --ifm-color-primary: #0098da;
-  --ifm-color-primary-dark: #0089c4;
-  --ifm-color-primary-darker: #0081b9;
-  --ifm-color-primary-darkest: #006a99;
-  --ifm-color-primary-light: #00a7f0;
-  --ifm-color-primary-lighter: #00affb;
-  --ifm-color-primary-lightest: #1cbaff;
+html {
+  direction: rtl;
+}
 
-  --ifm-color-secondary: #f8f8f8;
+html[lang] {
+  font-family: 'Tajawal', system-ui, -apple-system, sans-serif;
+}
+
+body {
+  font-family: 'Tajawal', system-ui, -apple-system, sans-serif;
+}
+
+:root {
+  --ifm-color-primary: #0d4d4d;
+  --ifm-color-primary-dark: #0a3d3d;
+  --ifm-color-primary-darker: #083333;
+  --ifm-color-primary-darkest: #062828;
+  --ifm-color-primary-light: #145f5f;
+  --ifm-color-primary-lighter: #1a6b6b;
+  --ifm-color-primary-lightest: #248080;
+
+  --ifm-color-secondary: #f5ebe0;
 
   --ifm-code-font-size: 95%;
   --ifm-h4-font-size: 1.1rem;
 
-  --flet-link-color: #008dfb;
-  --ifm-link-color: var(--flet-link-color);
-  --ifm-navbar-link-hover-color: var(--flet-link-color);
+  --salon-gold: #c9a227;
+  --ifm-link-color: #0a6b6b;
+  --ifm-navbar-link-hover-color: var(--salon-gold);
 
   --docusaurus-highlighted-code-line-bg: rgb(220, 221, 223);
 
-  /* navbar */
-  /* --ifm-navbar-padding-vertical: 0.5rem;
-  --ifm-navbar-padding-horizontal: 0.7rem; */
-  --ifm-navbar-background-color: #fff;
+  --ifm-navbar-background-color: #faf6f0;
+  --ifm-footer-background-color: #0a3d3d;
+  --ifm-footer-color: #e8e0d5;
+  --ifm-footer-link-color: #f5e6c8;
+  --ifm-footer-link-hover-color: #d4af37;
 
-  /* menu */
-  --ifm-menu-color-active: var(--flet-link-color);
-  --ifm-tabs-color-active: var(--flet-link-color);
+  --ifm-menu-color-active: var(--ifm-color-primary);
+  --ifm-tabs-color-active: var(--ifm-color-primary);
 }
-
-
 
 .navbar__logo {
-  /* width: 42px; */
-  height: 30px;
+  height: 36px;
+  width: auto;
 }
 
-.flet-hero h1 {
-  color: #008dfb;
-  font-size: 50px;
+.navbar__title {
   font-weight: 700;
-  margin-top: 2rem;
-}
-
-.hero__subtitle {
-  color: #555;
-  font-size: 24px;
-  font-weight: 400;
-}
-
-@media only screen and (max-width: 768px) {
-
-  /* For mobile phones: */
-  .flet-hero h1 {
-    font-size: 38px;
-    font-weight: 500;
-    margin-top: 1rem;
-  }
-
-  .hero__subtitle {
-    font-size: 18px;
-  }
+  color: #0d4d4d;
 }
 
 .header-github-link:hover {
@@ -258,15 +243,7 @@ html[data-theme='dark']:root {
 }
 
 html[data-theme='dark'] .navbar__title {
-  color: #f0f0f0;
-}
-
-html[data-theme='dark'] .flet-hero h1 {
-  color: #3ba9fd;
-}
-
-html[data-theme='dark'] .hero__subtitle {
-  color: var(--ifm-color-emphasis-600);
+  color: #f5e6c8;
 }
 
 html[data-theme='dark'] .docusaurus-highlight-code-line {
