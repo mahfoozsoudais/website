@@ -8,7 +8,9 @@ slug: fly-io
 
 To get started with Fly install [flyctl](https://fly.io/docs/getting-started/installing-flyctl/) and then authenticate:
 
-    flyctl auth login
+```
+flyctl auth login
+```
 
 To deploy the app with `flyctl` you have to add the following 3 files into the folder with your Python app.
 
@@ -92,12 +94,18 @@ Fly.io deploys every app as a Docker container, but a great thing about Fly is t
 
 Next, switch command line to a folder with your app and run the following command to create and initialize a new Fly app:
 
-    flyctl apps create --name <your-app-name>
+```
+flyctl apps create --name <your-app-name>
+```
 
 Deploy the app by running:
 
-    flyctl deploy
+```
+flyctl deploy
+```
 
 That's it! Open your app in the browser by running:
 
-    flyctl apps open
+```
+flyctl apps open
+```

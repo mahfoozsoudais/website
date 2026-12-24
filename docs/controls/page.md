@@ -156,7 +156,9 @@ At the moment only [**static**](https://developer.mozilla.org/en-US/docs/Web/CSS
 
 However, if you need to use a variable font in your app you can create static "instantiations" at specific weights using [**fonttools**](https://pypi.org/project/fonttools/), then use those:
 
-    fonttools varLib.mutator ./YourVariableFont-VF.ttf wght=140 wdth=85
+```
+fonttools varLib.mutator ./YourVariableFont-VF.ttf wght=140 wdth=85
+```
 
 To explore available font features (e.g. possible options for `wght`) use [**Wakamai Fondue**](https://wakamaifondue.com/beta/) online tool.
 :::
@@ -1019,7 +1021,7 @@ class RouteChangeEvent(ft.ControlEvent):
 
 Fires when page's scroll position is changed by a user.
 
-See [`Column.on_scroll`](docs/controls/column#on_scroll) for event details and examples.
+See [`Column.on_scroll`](/docs/controls/column#on_scroll) for event details and examples.
 
 ### `on_view_pop`
 
