@@ -21,9 +21,13 @@ export default function SignupForm() {
         console.log(`hCaptcha Error: ${err}`);
     };
 
-    useEffect(async () => {
-        if (token) {
-            var data = {
+    useEffect(() => {
+        if (!token) {
+            return;
+        }
+
+        const submit = async () => {
+            const data = {
                 email: email,
                 captchaToken: token
             };
@@ -36,7 +40,9 @@ export default function SignupForm() {
             });
             const results = await response.json();
             console.log(`Results:`, results);
-        }
+        };
+
+        submit().catch((err) => console.log(`Signup Error: ${err}`));
     }, [token, email]);
 
     return (

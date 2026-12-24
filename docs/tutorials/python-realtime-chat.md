@@ -33,7 +33,7 @@ Flet requires Python 3.7 or above. To create a Flet app in Python, you need to i
 pip install flet
 ```
 
-:::noteUpgrading Flet
+:::note[Upgrading Flet]
 To upgrade `flet` module run:
 
 ```bash

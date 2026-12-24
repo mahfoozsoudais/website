@@ -181,7 +181,7 @@ To make a reusable Calc app component, we are going to encapsulate its state and
 
 Read more about [creating user controls](/docs/guides/python/getting-started#user-controls).
 
-:::noteTry something
+:::note[Try something]
 Try adding two `CalculatorApp` components to the page:
 
 ```python

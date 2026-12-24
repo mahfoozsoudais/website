@@ -113,7 +113,7 @@ upload_url = page.get_upload_url(f"/{username}/pictures/{f.name}", 600)
 
 Notice the usage of `page.get_upload_url()` method - it generates a presigned upload URL for Flet's internal upload storage.
 
-:::note Use any storage for file uploads
+:::note[Use any storage for file uploads]
 You can [generate presigned upload URL](https://boto3.amazonaws.com/v1/documentation/api/latest/guide/s3-presigned-urls.html#generating-a-presigned-url-to-upload-a-file) for AWS S3 storage using boto3 library.
 
 The same technique should work for [Wasabi](https://wasabi.com/), [Backblaze](https://www.backblaze.com/), [MinIO](https://min.io/) and any other  storage providers with S3-compatible API.
